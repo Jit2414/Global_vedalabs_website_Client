@@ -1,13 +1,45 @@
-:root {
-  --black:#000000; --gold:#FECB00; --dark-gold:#D9A900; --bright-gold:#FFD700; --white:#FFFFFF;
-  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif; --body:"Inter",Arial,sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:var(--black);color:var(--white);font-family:var(--body);overflow-x:hidden}
-a{color:inherit;text-decoration:none}
+/* =========================================
+   GLOBALVEDA LABS - CLEAN STYLESHEET
+   Keeps the original black, gold and white
+   palette, typography and visual identity.
+========================================= */
 
-/* BLACK CRYSTALLINE BACKGROUND */
+:root {
+    --black: #000000;
+    --gold: #FECB00;
+    --dark-gold: #D9A900;
+    --bright-gold: #FFD700;
+    --white: #FFFFFF;
+    --display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+    --body: "Inter", Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--body);
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =========================================
+   BLACK AND GOLD CRYSTALLINE BACKGROUND
+========================================= */
 
 .crystal-bg {
     position: fixed;
@@ -16,183 +48,675 @@ a{color:inherit;text-decoration:none}
     pointer-events: none;
     overflow: hidden;
 
+    background-image: url("./Bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* =========================================
+   HEADER AND NAVIGATION
+========================================= */
+
+.site-header {
+    height: 96px;
+    width: 100%;
+    padding: 10px clamp(22px, 6.5vw, 110px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    border-bottom: 1px solid rgba(217, 169, 0, 0.7);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(12px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    flex: 0 0 285px;
+    height: 76px;
+    overflow: hidden;
+}
+
+.brand img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: left center;
+    filter: drop-shadow(0 0 8px rgba(254, 203, 0, 0.18));
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14px, 2vw, 32px);
+    flex: 1;
+}
+
+.nav-link {
+    font: 600 16px var(--display);
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--white);
+    background: none;
+    border: 0;
+    padding: 14px 0;
+    cursor: pointer;
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--gold);
+}
+
+.nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--gold);
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.chevron {
+    color: var(--gold);
+    font-size: 20px;
+    margin-left: 4px;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -18px;
+    min-width: 220px;
+    background: var(--black);
+    border: 1px solid var(--dark-gold);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8);
+    padding: 8px;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px;
+    color: var(--white);
+    font: 500 15px var(--display);
+}
+
+.dropdown-menu a:hover {
+    color: var(--gold);
+    background: rgba(254, 203, 0, 0.08);
+}
+
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown.open .dropdown-menu {
+    display: block;
+}
+
+.quote-button {
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    padding: 12px 20px;
+    color: var(--gold);
+    font: 600 16px var(--display);
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.quote-button span {
+    margin-right: 7px;
+}
+
+.quote-button:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--dark-gold);
+    border-radius: 7px;
+    padding: 9px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--gold);
+    margin: 4px;
+}
+
+/* =========================================
+   SHARED TYPOGRAPHY AND BUTTONS
+========================================= */
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--gold);
+    font: 700 18px var(--display);
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.eyebrow i {
+    display: block;
+    width: 55px;
+    height: 1px;
+    background: var(--dark-gold);
+}
+
+h1 {
+    font: 900 clamp(64px, 6.5vw, 102px)/0.82 var(--display);
+    letter-spacing: -1.5px;
+    color: var(--gold);
+    margin: 0 0 26px;
+    text-shadow: 0 3px 0 rgba(217, 169, 0, 0.25);
+}
+
+h1 em {
+    font-style: italic;
+    color: var(--bright-gold);
+}
+
+.hero-copy {
+    font-size: clamp(17px, 1.45vw, 22px);
+    line-height: 1.45;
+    font-weight: 600;
+    font-style: italic;
+    margin: 0 0 26px;
+}
+
+.hero-copy strong {
+    color: var(--gold);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 14px 24px;
+    border-radius: 14px;
+    font: 700 17px var(--display);
+    transition: 0.2s;
+}
+
+.button-primary {
+    background: var(--gold);
+    color: var(--black);
+    border: 1px solid var(--gold);
+}
+
+.button-primary:hover {
+    background: var(--bright-gold);
+    transform: translateY(-2px);
+}
+
+.button-outline {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+.button-outline:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.button:hover,
+.quote-button:hover {
+    box-shadow: 0 0 15px rgba(254, 203, 0, 0.35), 0 0 35px rgba(217, 169, 0, 0.12);
+    transition: 0.3s ease;
+}
+
+/* =========================================
+   FULL-SCREEN SECTION / SCROLL SNAP
+========================================= */
+
+.brand-intro,
+.hero,
+.drone-section {
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    overflow: hidden;
+}
+
+section[id] {
+    scroll-margin-top: 0;
+}
+
+/* =========================================
+   BRAND INTRO SECTION
+========================================= */
+
+.brand-intro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 110px 7% 40px;
+    background: transparent;
+}
+
+.intro-content {
+    max-width: 900px;
+}
+
+.intro-tag,
+.section-tag {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.brand-intro h1 {
+    font-size: clamp(75px, 12vw, 155px);
+    line-height: 0.85;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin: 35px 0;
+}
+
+.brand-intro h1 span,
+.drone-content h2 span {
+    color: var(--bright-gold);
+}
+
+.intro-line {
+    width: 120px;
+    height: 3px;
+    background: var(--dark-gold);
+    margin: 30px auto;
+}
+
+.intro-subtitle {
+    color: var(--white);
+    letter-spacing: 5px;
+    font-size: 17px;
+}
+
+.intro-description {
+    color: var(--white);
+    opacity: 0.8;
+    font-size: 16px;
+    margin: 30px auto;
+}
+
+.scroll-explore {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 35px;
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.scroll-explore span {
+    font-size: 30px;
+    animation: scrollDown 1.5s infinite;
+}
+
+@keyframes scrollDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+}
+
+/* =========================================
+   3D PRINTING SECTION
+   Same left alignment as Drone Technology.
+   Original 3D heading, copy and button styles
+   are preserved.
+========================================= */
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+
+    padding: 110px 8% 40px 12%;
+    min-height: 100vh;
+    box-sizing: border-box;
+
     background:
         radial-gradient(
-            ellipse at 75% 40%,
+            ellipse at 75% 50%,
             rgba(217, 169, 0, 0.13),
             transparent 45%
-        ),
-        #000000;
-}
-
-/* Geometric crystal pattern */
-
-.crystal-bg::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background-image:
-        linear-gradient(
-            145deg,
-            transparent 48%,
-            rgba(217, 169, 0, 0.35) 49%,
-            transparent 50%
-        ),
-        linear-gradient(
-            35deg,
-            transparent 48%,
-            rgba(254, 203, 0, 0.22) 49%,
-            transparent 50%
         );
 
-    background-size: 180px 160px;
-    opacity: 0.55;
+    overflow: hidden;
 }
 
-/* Larger crystalline triangular facets */
-
-.crystal-bg::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background-image:
-        linear-gradient(
-            125deg,
-            transparent 49%,
-            rgba(217, 169, 0, 0.30) 49.5%,
-            transparent 50%
-        ),
-        linear-gradient(
-            55deg,
-            transparent 49%,
-            rgba(254, 203, 0, 0.18) 49.5%,
-            transparent 50%
-        );
-
-    background-size: 300px 260px;
-    background-position: 30px 20px;
-    opacity: 0.65;
+.hero-content {
+    width: 100%;
+    max-width: 750px;
+    box-sizing: border-box;
 }
 
-.site-header{height:96px;padding:10px clamp(22px,6.5vw,110px);display:flex;align-items:center;justify-content:space-between;gap:28px;border-bottom:1px solid rgba(217,169,0,.7);position:relative;z-index:10;background:rgba(0,0,0,.88);backdrop-filter:blur(12px)}
-.brand{display:flex;align-items:center;flex:0 0 285px;height:76px;overflow:hidden}
-.brand img{width:100%;height:100%;object-fit:contain;object-position:left center;filter:drop-shadow(0 0 8px rgba(254,203,0,.18))}
-.main-nav{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,32px);flex:1}
-.nav-link{font:600 16px var(--display);text-transform:uppercase;white-space:nowrap;color:var(--white);background:none;border:0;padding:14px 0;cursor:pointer;position:relative}
-.nav-link:hover,.nav-link.active{color:var(--gold)}
-.nav-link.active:after{content:"";position:absolute;bottom:3px;left:0;width:100%;height:3px;background:var(--gold)}
-.nav-dropdown{position:relative}
-.chevron{color:var(--gold);font-size:20px;margin-left:4px}
-.dropdown-menu{display:none;position:absolute;top:100%;left:-18px;min-width:220px;background:#000;border:1px solid var(--dark-gold);box-shadow:0 12px 32px rgba(0,0,0,.8);padding:8px}
-.dropdown-menu a{display:block;padding:12px;color:var(--white);font:500 15px var(--display)}
-.dropdown-menu a:hover{color:var(--gold);background:rgba(254,203,0,.08)}
-.nav-dropdown:hover .dropdown-menu,.nav-dropdown.open .dropdown-menu{display:block}
-.quote-button{border:1px solid var(--gold);border-radius:30px;padding:12px 20px;color:var(--gold);font:600 16px var(--display);white-space:nowrap;transition:.2s}
-.quote-button span{margin-right:7px}
-.quote-button:hover{background:var(--gold);color:var(--black)}
-.menu-toggle{display:none;background:none;border:1px solid var(--dark-gold);border-radius:7px;padding:9px}
-.menu-toggle span{display:block;width:22px;height:2px;background:var(--gold);margin:4px}
-.hero{position:relative;min-height:555px;padding:62px clamp(24px,6.7vw,112px) 48px;display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:20px;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.97) 36%,rgba(0,0,0,.38) 100%);z-index:-1}
-.hero-content{position:relative;z-index:2;max-width:650px}
-.eyebrow{display:flex;align-items:center;gap:16px;color:var(--gold);font:700 18px var(--display);letter-spacing:3px;margin-bottom:18px}
-.eyebrow i{display:block;width:55px;height:1px;background:var(--dark-gold)}
-h1{font:900 clamp(64px,6.5vw,102px)/.82 var(--display);letter-spacing:-1.5px;color:var(--gold);margin:0 0 26px;text-shadow:0 3px 0 rgba(217,169,0,.25)}
-h1 em{font-style:italic;color:var(--bright-gold)}
-.hero-copy{font-size:clamp(17px,1.45vw,22px);line-height:1.45;font-weight:600;font-style:italic;margin:0 0 26px}
-.hero-copy strong{color:var(--gold)}
-.hero-actions{display:flex;flex-wrap:wrap;gap:18px}
-.button{display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:14px 24px;border-radius:14px;font:700 17px var(--display);transition:.2s}
-.button-primary{background:var(--gold);color:var(--black);border:1px solid var(--gold)}
-.button-primary:hover{background:var(--bright-gold);transform:translateY(-2px)}
-.button-outline{border:1px solid var(--gold);color:var(--gold)}
-.button-outline:hover{background:var(--gold);color:var(--black)}
-.hero-meta{display:flex;align-items:center;gap:13px;color:var(--dark-gold);font:600 12px var(--display);letter-spacing:2px;margin-top:36px}
-.hero-meta i{width:35px;height:1px;background:var(--dark-gold)}
-.hero-meta b{color:var(--gold);padding:0 5px}
-.hero-visual{height:440px;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate}
-.visual-glow{position:absolute;width:75%;height:75%;border-radius:50%;background:radial-gradient(circle,rgba(254,203,0,.2),rgba(217,169,0,.04) 45%,transparent 70%);filter:blur(14px)}
-.visual-label{position:absolute;top:20px;right:5%;font:800 19px var(--display);letter-spacing:2px;color:var(--gold);text-align:right;text-shadow:0 0 18px rgba(254,203,0,.25)}
-.visual-label small{display:block;color:var(--white);font:500 10px var(--body);letter-spacing:3px;margin-top:5px}
-.printer{position:relative;width:min(78%,480px);height:330px;border:5px solid var(--dark-gold);border-bottom:8px solid var(--dark-gold);border-radius:7px;filter:drop-shadow(0 0 14px rgba(254,203,0,.18));transform:perspective(800px) rotateY(-7deg)}
-.printer-top{position:absolute;top:-7px;left:-5px;right:-5px;height:12px;background:linear-gradient(90deg,var(--dark-gold),var(--bright-gold),var(--dark-gold))}
-.printer-left,.printer-right{position:absolute;top:0;bottom:0;width:12px;background:linear-gradient(90deg,#6e5500,var(--gold),#3b2d00)}
-.printer-left{left:-5px}.printer-right{right:-5px}
-.printer-rail{position:absolute;top:43px;left:8%;right:8%;height:7px;background:linear-gradient(90deg,#5a4600,var(--bright-gold),#5a4600)}
-.printer-head{position:absolute;top:29px;left:48%;width:65px;height:36px;background:linear-gradient(135deg,#111,var(--dark-gold),#222);border:2px solid var(--gold);border-radius:4px;z-index:2}
-.printer-head span{position:absolute;left:27px;top:34px;width:8px;height:22px;background:var(--gold);clip-path:polygon(0 0,100% 0,50% 100%)}
-.printer-bed{position:absolute;bottom:30px;left:12%;right:10%;height:12px;background:linear-gradient(90deg,#292929,var(--gold),#292929);box-shadow:0 8px 18px rgba(254,203,0,.2)}
-.printed-part{position:absolute;bottom:42px;left:36%;width:120px;height:130px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 12px rgba(254,203,0,.35))}
-.part-base{position:absolute;bottom:0;width:120px;height:25px;background:linear-gradient(90deg,#6c5100,var(--bright-gold),#8c6500);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%)}
-.part-mid{position:absolute;bottom:20px;width:80px;height:82px;background:linear-gradient(110deg,#5e4700,#f5c500 48%,#806000);clip-path:polygon(50% 0,100% 25%,85% 100%,15% 100%,0 25%)}
-.part-top{position:absolute;top:0;width:80px;height:48px;background:linear-gradient(120deg,#a77c00,#ffe45a,#725000);clip-path:polygon(50% 0,100% 35%,50% 100%,0 35%)}
-.printer-control{position:absolute;right:-34px;top:45%;width:28px;height:72px;border:2px solid var(--dark-gold);background:#080808;border-radius:4px;padding:10px 5px}
-.printer-control i{display:block;height:4px;margin:5px 0;background:var(--gold);opacity:.8}
-.visual-caption{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--gold);font:600 11px var(--display);letter-spacing:2px}
-.visual-caption span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bright-gold);margin-right:8px;box-shadow:0 0 10px var(--gold)}
-.hero-bottom-line{position:absolute;bottom:0;left:6.5%;right:6.5%;height:1px;background:linear-gradient(90deg,transparent,var(--dark-gold),transparent)}
-.quick-services{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;padding:28px clamp(24px,6.7vw,112px) 42px;background:rgba(0,0,0,.88)}
-.service-card{min-height:104px;border:1px solid rgba(217,169,0,.65);border-radius:14px;background:linear-gradient(145deg,rgba(20,16,0,.82),rgba(0,0,0,.95));display:flex;align-items:center;gap:15px;padding:17px;transition:.22s;box-shadow:inset 0 0 20px rgba(217,169,0,.035)}
-.service-card:hover{border-color:var(--bright-gold);transform:translateY(-4px);box-shadow:0 8px 28px rgba(217,169,0,.12)}
-.service-icon{font-size:34px;color:var(--gold);font-family:var(--display);min-width:34px;text-align:center}
-.service-card b{display:block;font:700 18px/1.05 var(--display);color:var(--white)}
-.service-card small{display:block;font-size:11px;color:var(--white);opacity:.8;margin-top:8px}
-.notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--black);padding:10px 16px;border-radius:8px;font-size:13px;display:none;z-index:30}
-@media(max-width:1200px){.site-header{gap:16px}.brand{flex-basis:220px}.main-nav{gap:14px}.nav-link{font-size:14px}.quote-button{padding:10px 14px}.quick-services{gap:10px}.service-card{padding:12px;gap:9px}}
-@media(max-width:900px){.site-header{height:82px}.brand{flex-basis:220px;height:68px}.menu-toggle{display:block;margin-left:auto}.quote-button{display:none}.main-nav{display:none;position:absolute;top:81px;left:0;right:0;background:#000;border-bottom:1px solid var(--dark-gold);padding:12px 24px 20px;align-items:stretch;flex-direction:column;gap:2px}.main-nav.open{display:flex}.nav-link{text-align:left;width:100%;padding:12px 0}.dropdown-menu{position:static;border:0;border-left:1px solid var(--dark-gold);margin:0 0 8px 12px;box-shadow:none}.hero{grid-template-columns:1fr;padding-top:54px}.hero-content{max-width:720px}.hero-visual{height:330px;margin-top:10px}.printer{height:270px}.quick-services{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.site-header{padding:8px 18px}.brand{flex-basis:190px;height:62px}.hero{padding:44px 22px 30px}.eyebrow{font-size:13px;letter-spacing:2px}.eyebrow i{width:24px}h1{font-size:clamp(56px,14vw,78px)}.hero-copy{font-size:17px}.desktop-break{display:none}.button{padding:12px 15px;font-size:15px}.hero-visual{height:270px}.printer{width:78%;height:205px}.printed-part{transform:scale(.75);transform-origin:bottom center}.visual-label{font-size:15px}.visual-caption{font-size:9px;letter-spacing:1px}.quick-services{grid-template-columns:1fr;padding:20px 22px 30px}.service-card{min-height:82px}.service-card b{font-size:19px}}
+.hero-content h1 {
+    font-family: var(--body);
+    font-size: clamp(55px, 7vw, 100px);
+    line-height: 0.95;
+    color: var(--gold);
+    margin: 25px 0;
+    font-weight: 900;
+    font-style: normal;
+    letter-spacing: normal;
+    text-shadow: none;
+}
 
-/* GOLDEN MOUSE FOLLOW LIGHT */
+.hero-content h1 em {
+    font-style: normal;
+    color: var(--gold);
+}
+
+.hero-content p {
+    color: var(--white);
+    line-height: 1.7;
+    font-family: var(--body);
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* =========================================
+   DRONE TECHNOLOGY SECTION
+========================================= */
+
+.drone-section {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 110px 7% 40px 8%;
+    background:
+        radial-gradient(ellipse at 75% 50%, rgba(217, 169, 0, 0.13), transparent 45%);
+}
+
+.drone-content {
+    max-width: 700px;
+}
+
+.drone-content h2 {
+    font-size: clamp(65px, 9vw, 115px);
+    line-height: 0.9;
+    color: var(--gold);
+    margin: 25px 0;
+    font-weight: 900;
+}
+
+.drone-content p {
+    color: var(--white);
+    line-height: 1.7;
+}
+
+.drone-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* =========================================
+   NOTICE AND GOLDEN MOUSE FOLLOW LIGHT
+========================================= */
+
+.notice {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--black);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    display: none;
+    z-index: 30;
+}
 
 .cursor-light {
     position: fixed;
-
     width: 350px;
     height: 350px;
-
     border-radius: 50%;
-
     pointer-events: none;
-
     z-index: 0;
-
     background: radial-gradient(
         circle,
         rgba(254, 203, 0, 0.13) 0%,
         rgba(217, 169, 0, 0.07) 35%,
         transparent 70%
     );
-
     transform: translate(-50%, -50%);
-
     left: 50%;
     top: 50%;
-
-    transition:
-        left 0.08s linear,
-        top 0.08s linear;
-
+    transition: left 0.08s linear, top 0.08s linear;
     mix-blend-mode: screen;
 }
-
-/* Slight golden glow on interactive elements */
-
-.button:hover,
-.service-card:hover,
-.quote-button:hover {
-    box-shadow:
-        0 0 15px rgba(254, 203, 0, 0.35),
-        0 0 35px rgba(217, 169, 0, 0.12);
-
-    transition: 0.3s ease;
-}
-
-/* Disable cursor light on touch devices */
 
 @media (hover: none) {
     .cursor-light {
         display: none;
     }
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 1200px) {
+    .site-header {
+        gap: 16px;
+    }
+
+    .brand {
+        flex-basis: 220px;
+    }
+
+    .main-nav {
+        gap: 14px;
+    }
+
+    .nav-link {
+        font-size: 14px;
+    }
+
+    .quote-button {
+        padding: 10px 14px;
+    }
+}
+
+@media (max-width: 900px) {
+    .site-header {
+        height: 82px;
+    }
+
+    .brand {
+        flex-basis: 220px;
+        height: 68px;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .quote-button {
+        display: none;
+    }
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 81px;
+        left: 0;
+        right: 0;
+        background: var(--black);
+        border-bottom: 1px solid var(--dark-gold);
+        padding: 12px 24px 20px;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .nav-link {
+        text-align: left;
+        width: 100%;
+        padding: 12px 0;
+    }
+
+    .dropdown-menu {
+        position: static;
+        border: 0;
+        border-left: 1px solid var(--dark-gold);
+        margin: 0 0 8px 12px;
+        box-shadow: none;
+    }
+
+    .hero-content {
+        max-width: 720px;
+    }
+}
+
+@media (max-width: 600px) {
+    html {
+        scroll-snap-type: y proximity;
+    }
+
+    .site-header {
+        padding: 8px 18px;
+    }
+
+    .brand {
+        flex-basis: 190px;
+        height: 62px;
+    }
+
+    .brand-intro,
+    .hero,
+    .drone-section {
+        height: auto;
+        min-height: 100svh;
+        padding-top: 120px;
+        padding-bottom: 50px;
+        overflow: visible;
+    }
+
+    .brand-intro h1 {
+        font-size: 70px;
+    }
+
+    .intro-subtitle {
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
+    .hero {
+        padding-left: 8%;
+        padding-right: 8%;
+    }
+
+    .eyebrow {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .eyebrow i {
+        width: 24px;
+    }
+
+    h1 {
+        font-size: clamp(56px, 14vw, 78px);
+    }
+
+    .hero-copy {
+        font-size: 17px;
+    }
+
+    .desktop-break {
+        display: none;
+    }
+
+    .button {
+        padding: 12px 15px;
+        font-size: 15px;
+    }
+
+    .drone-content h2 {
+        font-size: 65px;
+    }
+}
+/* =========================================
+   MAIN TEXT COLOUR - BLACK
+========================================= */
+
+.brand-intro h1,
+.brand-intro h1 span,
+.intro-tag,
+.intro-subtitle,
+.intro-description,
+.eyebrow,
+.hero-content h1,
+.hero-content h1 em,
+.hero-content p,
+.hero-copy,
+.hero-copy strong,
+.drone-content h2,
+.drone-content h2 span,
+.drone-content p,
+.section-tag {
+    color: #fefdfd !important;
+}
+
+/* Scroll indicator */
+.scroll-explore {
+    color: #fffdfd;
+}
+
+/* Gold lines become black */
+.eyebrow i,
+.intro-line {
+    background: #fdfcfc;
 }

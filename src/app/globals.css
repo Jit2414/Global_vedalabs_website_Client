@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-surface: #111111;
+  --gold: #fecb00;
+  --gold-dark: #d9a900;
+  --text-primary: #ffffff;
+  --text-secondary: #b5b5b5;
+  --border-subtle: rgba(254, 203, 0, 0.2);
+  --border-strong: rgba(254, 203, 0, 0.55);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #000000;
+  color: #ffffff;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: "Barlow Condensed", system-ui, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Sharp geometric grid pattern (solid lines, zero gradients) */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(254, 203, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(254, 203, 0, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-tech-grid-dense {
+  background-image:
+    linear-gradient(to right, rgba(254, 203, 0, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(254, 203, 0, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Polygonal chamfered corners */
+.clip-chamfer {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 16px) 0,
+    100% 16px,
+    100% 100%,
+    16px 100%,
+    0 calc(100% - 16px)
+  );
+}
+
+.clip-chamfer-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    10px 100%,
+    0 calc(100% - 10px)
+  );
+}
+
+.clip-chamfer-lg {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 28px) 0,
+    100% 28px,
+    100% 100%,
+    28px 100%,
+    0 calc(100% - 28px)
+  );
+}
+
+/* Subtle solid gold glow only where necessary */
+.gold-glow-subtle {
+  box-shadow: 0 0 24px rgba(254, 203, 0, 0.14);
+}
+
+.gold-glow-hover:hover {
+  box-shadow: 0 0 28px rgba(254, 203, 0, 0.22);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border: 1px solid #fecb00;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #fecb00;
+}

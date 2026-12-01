@@ -1,77 +1,245 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="GlobalVeda Labs — decentralized digital fabrication and 3D printing in Barak Valley, Assam.">
-  <title>GlobalVeda Labs | Print in 3D. Not on Paper.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+
+    <meta name="description" content="GlobalVeda Labs - Natural Science, Global Vision.">
+
+    <title>GlobalVeda Labs | Innovation Beyond Boundaries</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-  <div class="crystal-bg" aria-hidden="true"></div>
-  <div class="cursor-light"></div>
 
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="GlobalVeda Labs home">
-      <img src="globalveda-logo.png" alt="GlobalVeda Labs — Natural Science, Global Vision">
-    </a>
+    <!-- BACKGROUND EFFECTS -->
+    <div class="crystal-bg" aria-hidden="true"></div>
+    <div class="cursor-light" aria-hidden="true"></div>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
 
-    <nav class="main-nav" id="mainNav">
-      <a class="nav-link active" href="#">Home</a>
-      <a class="nav-link" href="#about">About Us</a>
-      <div class="nav-dropdown">
-        <button class="nav-link dropdown-trigger" type="button" aria-expanded="false">
-          3D Printing Services <span class="chevron">⌄</span>
+    <!-- NAVIGATION BAR -->
+    <header class="site-header">
+
+        <a class="brand" href="#home" aria-label="GlobalVeda Labs home">
+            <img src="globalveda-logo.png" alt="GlobalVeda Labs Logo">
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
         </button>
-        <div class="dropdown-menu">
-          <a href="#services">Custom 3D Printing</a>
-          <a href="#services">3D Modelling &amp; Design</a>
-          <a href="#services">Rapid Prototyping</a>
-          <a href="#services">Mechanical Parts</a>
+
+
+        <nav class="main-nav" id="mainNav">
+
+            <a class="nav-link active" href="#home">Home</a>
+
+            <a class="nav-link" href="#about">About Us</a>
+
+
+            <div class="nav-dropdown">
+
+                <button class="nav-link dropdown-trigger"
+                    type="button"
+                    aria-expanded="false">
+
+                    3D Printing Services
+                    <span class="chevron">⌄</span>
+
+                </button>
+
+                <div class="dropdown-menu">
+
+                    <a href="#services">Custom 3D Printing</a>
+
+                    <a href="#services">3D Modelling &amp; Design</a>
+
+                    <a href="#services">Rapid Prototyping</a>
+
+                    <a href="#services">Mechanical Parts</a>
+
+                </div>
+
+            </div>
+
+
+            <a class="nav-link" href="#products">Products</a>
+
+            <a class="nav-link" href="#education">Education &amp; Training</a>
+
+            <a class="nav-link" href="#franchise">Franchise</a>
+
+            <a class="nav-link" href="#contact">Contact Us</a>
+
+        </nav>
+
+
+        <a class="quote-button" href="tel:8638424729">
+            <span>➤</span> Get a Quote
+        </a>
+
+    </header>
+
+
+
+    <!-- ================================= -->
+    <!-- SECTION 1: GLOBALVEDA INTRO       -->
+    <!-- ================================= -->
+
+    <section class="brand-intro" id="home">
+
+        <div class="intro-content">
+
+            <p class="intro-tag">
+                WELCOME TO THE FUTURE
+            </p>
+
+
+            <h1>
+                GLOBALVEDA<br>
+                <span>LABS</span>
+            </h1>
+
+
+            <div class="intro-line"></div>
+
+
+            <p class="intro-subtitle">
+                NATURAL SCIENCE • GLOBAL VISION
+            </p>
+
+
+            <p class="intro-description">
+                Bringing advanced technology and innovation
+                closer to every community.
+            </p>
+
+
+            <a href="#three-d" class="scroll-explore">
+
+                EXPLORE OUR TECHNOLOGIES
+
+                <span>↓</span>
+
+            </a>
+
         </div>
-      </div>
-      <a class="nav-link" href="#products">Products</a>
-      <a class="nav-link" href="#education">Education &amp; Training</a>
-      <a class="nav-link" href="#franchise">Franchise</a>
-      <a class="nav-link" href="#contact">Contact Us</a>
-    </nav>
 
-    <a class="quote-button" href="tel:8638424729"><span>➤</span> Get a Quote</a>
-  </header>
-
-  <main class="hero">
-    <section class="hero-content">
-      <div class="eyebrow"><span>DECENTRALIZED DIGITAL FABRICATION GRID</span><i></i></div>
-      <h1>PRINT IN 3D.<br><em>NOT ON PAPER.</em></h1>
-      <p class="hero-copy">Transforming ideas into reality with<br class="desktop-break">
-        advanced <strong>3D printing</strong> solutions.</p>
-      <div class="hero-actions">
-        <a class="button button-primary" href="#services">Explore Our Services <span>→</span></a>
-        <a class="button button-outline" href="#about">Learn More <span>▶</span></a>
-      </div>
-      <div class="hero-meta"><i></i><span>DESIGN <b>•</b> PROTOTYPE <b>•</b> MANUFACTURE</span></div>
     </section>
 
-    <div class="hero-bottom-line"></div>
-  </main>
 
-  <section class="quick-services" id="services" aria-label="Featured services">
-    <a class="service-card" href="#contact"><span class="service-icon">◇</span><span><b>3D Printing Services</b><small>From Concept to Creation</small></span></a>
-    <a class="service-card" href="#contact"><span class="service-icon">⚙</span><span><b>3D Modelling &amp; Design</b><small>Bring Your Ideas to Life</small></span></a>
-    <a class="service-card" href="#contact"><span class="service-icon">↗</span><span><b>Rapid Prototyping</b><small>Innovate Faster</small></span></a>
-    <a class="service-card" href="#contact"><span class="service-icon">▱</span><span><b>Automotive &amp; Industrial</b><small>Precision Performance</small></span></a>
-    <a class="service-card" href="#contact"><span class="service-icon">♜</span><span><b>Custom Statues &amp; Figurines</b><small>Art with Precision</small></span></a>
-  </section>
 
-  <div class="notice" id="notice" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
+    <!-- ================================= -->
+    <!-- SECTION 2: 3D PRINTING            -->
+    <!-- ================================= -->
+
+    
+<section class="hero" id="three-d">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            <span>NEXT GENERATION TECHNOLOGY</span>
+        </div>
+
+        <h1>
+            3D PRINTING<br>
+            TECHNOLOGY
+        </h1>
+
+        <p class="hero-copy">
+            Transform your ideas into reality with advanced
+            3D printing, innovative design and precision manufacturing.
+        </p>
+
+        <div class="hero-actions">
+
+            <a class="button button-primary" href="#services">
+                Explore 3D Printing
+                <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- ================================= -->
+    <!-- SECTION 3: DRONE TECHNOLOGY      -->
+    <!-- ================================= -->
+
+    <section class="drone-section" id="drone">
+
+        <div class="drone-content">
+
+            <p class="section-tag">
+                NEXT GENERATION TECHNOLOGY
+            </p>
+
+
+            <h2>
+                DRONE<br>
+                <span>TECHNOLOGY</span>
+            </h2>
+
+
+            <p>
+                Explore the power of aerial technology,
+                intelligent drones and real-world applications.
+            </p>
+
+
+            <div class="drone-buttons">
+
+                <a href="#contact" class="button button-primary">
+
+                    Explore Drone Services →
+
+                </a>
+
+
+                <a href="#contact" class="button button-outline">
+
+                    Drone Training
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- STATUS / NOTIFICATION -->
+    <div class="notice"
+        id="notice"
+        role="status"
+        aria-live="polite">
+    </div>
+
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
 </body>
 </html>
